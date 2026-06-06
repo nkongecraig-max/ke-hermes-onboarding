@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ke's Hermes Setup Guide</title>
+  <meta name="description" content="Simple step-by-step guide for setting up Hermes on a MacBook with a ChatGPT/Codex subscription, plus skills, SOUL.md, AGENTS.md, and WhatsApp guidance." />
+  <meta name="robots" content="noindex,nofollow" />
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg2: #121935;
+      --card: rgba(255,255,255,0.08);
+      --line: rgba(255,255,255,0.14);
+      --text: #eef2ff;
+      --muted: #b7c0e2;
+      --accent: #8bd3ff;
+      --accent2: #99f6c7;
+      --warn: #ffd28f;
+      --shadow: 0 18px 60px rgba(0,0,0,.32);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(139,211,255,.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(153,246,199,.12), transparent 28%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); }
+    .wrap {
+      width: min(1080px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 72px;
+    }
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .hero { padding: 34px; margin-bottom: 24px; }
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(139,211,255,.12);
+      border: 1px solid rgba(139,211,255,.24);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.05; margin: 16px 0 14px; }
+    h2 { font-size: 1.45rem; margin: 0 0 10px; }
+    h3 { font-size: 1.05rem; margin: 0 0 8px; }
+    p { margin: 0 0 14px; color: var(--muted); }
+    .lead { font-size: 1.08rem; max-width: 760px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+    .col-12 { grid-column: span 12; }
+    .col-8 { grid-column: span 8; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+    .card { padding: 24px; }
+    .pillrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 14px;
+      background: rgba(255,255,255,.04);
+    }
+    .steps {
+      display: grid;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .num {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      background: linear-gradient(180deg, rgba(139,211,255,.25), rgba(139,211,255,.08));
+      color: var(--text);
+      border: 1px solid rgba(139,211,255,.24);
+    }
+    pre {
+      margin: 10px 0 0;
+      padding: 14px;
+      overflow-x: auto;
+      border-radius: 14px;
+      background: #09101d;
+      border: 1px solid rgba(255,255,255,.08);
+      color: #ddf4ff;
+      font-size: .92rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    ul { margin: 0; padding-left: 18px; color: var(--muted); }
+    li { margin-bottom: 8px; }
+    .note {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--warn);
+      background: rgba(255,210,143,.08);
+      color: #ffe6be;
+      border-radius: 12px;
+    }
+    .ok {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--accent2);
+      background: rgba(153,246,199,.08);
+      color: #ddffef;
+      border-radius: 12px;
+    }
+    .mini {
+      color: var(--muted);
+      font-size: .94rem;
+    }
+    .footer {
+      margin-top: 26px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    @media (max-width: 900px) {
+      .col-8, .col-6, .col-4 { grid-column: span 12; }
+      .hero, .card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Ke × Hermes onboarding</span>
+      <h1>How to set up Hermes on your MacBook, the simple way</h1>
+      <p class="lead">This is the easy version: what Hermes is, what skills are, what <strong>SOUL.md</strong> and <strong>AGENTS.md</strong> do, how to install Hermes on an Apple laptop using a ChatGPT/Codex subscription, how to pick the smoothest setup for your laptop memory, and what to know if you later want Hermes on WhatsApp too.</p>
+      <div class="pillrow">
+        <span class="pill">Apple laptop</span>
+        <span class="pill">ChatGPT / Codex route</span>
+        <span class="pill">Skills + memory</span>
+        <span class="pill">SOUL.md + AGENTS.md</span>
+        <span class="pill">WhatsApp later</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card col-8">
+        <h2>Short version first</h2>
+        <ul>
+          <li><strong>Hermes</strong> is an AI agent that runs on your laptop and can also run through chat platforms.</li>
+          <li><strong>Skills</strong> are reusable playbooks that teach Hermes how to do specific jobs better.</li>
+          <li><strong>SOUL.md</strong> is your big-picture operating guide: identity, rules, preferences, routing, boundaries, and source-of-truth notes.</li>
+          <li><strong>AGENTS.md</strong> is the local project guide inside a repo or workspace: how this specific project should be handled.</li>
+          <li><strong>Agent harness</strong> = model + tools + skills + memory + rules + docs + channel. That full setup determines how useful the agent is.</li>
+          <li><strong>Fastest path</strong> for you: start on your MacBook in Terminal first. Get that working. Add WhatsApp later if you still want it.</li>
+        </ul>
+        <div class="ok">Best beginner route: use Hermes locally first, with cloud models. Do not start with local LLMs unless your laptop has plenty of RAM and you actually want that complexity.</div>
+      </article>
+
+      <aside class="card col-4">
+        <h2>Useful links</h2>
+        <ul>
+          <li><a href="https://hermes-agent.nousresearch.com/docs/" target="_blank" rel="noreferrer">Hermes docs</a></li>
+          <li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/messaging/" target="_blank" rel="noreferrer">Hermes messaging / gateway docs</a></li>
+          <li><a href="https://hermes-agent.nousresearch.com/docs/reference/cli-commands" target="_blank" rel="noreferrer">Hermes CLI reference</a></li>
+          <li><a href="https://hermes-agent.nousresearch.com/docs/reference/skills-catalog" target="_blank" rel="noreferrer">Skills catalog</a></li>
+          <li><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noreferrer">Hermes GitHub repo</a></li>
+          <li><a href="https://github.com/openai/codex" target="_blank" rel="noreferrer">OpenAI Codex</a> <span class="mini">(reference link)</span></li>
+        </ul>
+        <div class="note">If by “use my ChatGPT subscription” you mean “I already pay OpenAI and want the easiest setup,” the simplest route is to use Hermes with the OpenAI/Codex provider flow supported by Hermes rather than trying to build a fully local AI stack on day one.</div>
+      </aside>
+
+      <article class="card col-12">
+        <h2>Step-by-step: easiest Hermes setup on your MacBook</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <h3>Open Terminal</h3>
+              <p>You can find it with Spotlight: press Command + Space, type <strong>Terminal</strong>, and open it.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <h3>Install Hermes</h3>
+              <p>Run this command exactly:</p>
+              <pre>curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash</pre>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <h3>Run the setup wizard</h3>
+              <p>After install finishes, run:</p>
+              <pre>hermes setup</pre>
+              <p>The setup wizard helps connect your model/provider and basic config.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">4</div>
+            <div>
+              <h3>Connect your model/provider</h3>
+              <p>If you want the OpenAI / ChatGPT-style route, use Hermes' provider login or model selector:</p>
+              <pre>hermes login --provider openai-codex
+hermes model</pre>
+              <p>Then pick the OpenAI/Codex route Hermes offers on your machine.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">5</div>
+            <div>
+              <h3>Run a health check</h3>
+              <p>This tells you if anything is missing:</p>
+              <pre>hermes doctor</pre>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">6</div>
+            <div>
+              <h3>Start chatting with Hermes</h3>
+              <pre>hermes</pre>
+              <p>Or try a one-line test:</p>
+              <pre>hermes chat -q "Give me a 3-step plan for learning Hermes"</pre>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card col-6">
+        <h2>How to check your MacBook memory first</h2>
+        <p>Before you go too deep, figure out your RAM so you can choose the smoothest setup.</p>
+        <pre>system_profiler SPHardwareDataType | grep Memory</pre>
+        <p>Or this:</p>
+        <pre>sysctl -n hw.memsize</pre>
+        <p class="mini">The second command returns bytes. That is normal.</p>
+
+        <h3 style="margin-top:16px;">Quick recommendations</h3>
+        <ul>
+          <li><strong>8 GB RAM:</strong> use cloud models only. Keep it simple. No local LLMs. Minimal background apps while using Hermes.</li>
+          <li><strong>16 GB RAM:</strong> still use cloud models first. This is the sweet spot for a smooth Hermes setup on a normal laptop.</li>
+          <li><strong>24–32 GB RAM:</strong> you have room for heavier workflows, more browser tabs, and optional local tools, but cloud-first is still easiest.</li>
+          <li><strong>32 GB+ RAM:</strong> you can experiment with local models later if you want, but only after the normal setup is already working.</li>
+        </ul>
+        <div class="ok">For most people, the optimal Hermes setup is not “the most local.” It is “the least annoying.” Cloud-first wins at the start.</div>
+      </article>
+
+      <article class="card col-6">
+        <h2>What to do if things feel slow</h2>
+        <ul>
+          <li>Run <code>hermes doctor</code> again.</li>
+          <li>Close Chrome tabs you do not need.</li>
+          <li>Do not run local models yet.</li>
+          <li>Avoid opening heavy design/video apps while learning Hermes.</li>
+          <li>Restart Terminal and try a fresh <code>hermes</code> session.</li>
+          <li>If your Mac is older, keep the setup cloud-only and light.</li>
+        </ul>
+        <p>Good signs:</p>
+        <ul>
+          <li><code>hermes doctor</code> looks clean</li>
+          <li><code>hermes</code> opens normally</li>
+          <li>one-line queries answer without hanging</li>
+        </ul>
+      </article>
+
+      <article class="card col-12">
+        <h2>What are skills?</h2>
+        <p><strong>Skills</strong> are reusable playbooks for the agent. Think of them like saved “ways of working.”</p>
+        <ul>
+          <li>One skill might teach Hermes how to do GitHub repo setup.</li>
+          <li>Another might teach Hermes how to run a legal research workflow.</li>
+          <li>Another might teach it how to handle Google Docs, email, or WhatsApp routing.</li>
+        </ul>
+        <p>That is what makes an agent more than just a chatbot. It is not only answering. It is working from tools plus reusable know-how.</p>
+        <pre>hermes skills list
+hermes skills browse</pre>
+      </article>
+
+      <article class="card col-6">
+        <h2>What is SOUL.md?</h2>
+        <p><strong>SOUL.md</strong> is the big operating guide for your Hermes world.</p>
+        <ul>
+          <li>Who you are</li>
+          <li>How you like to work</li>
+          <li>Which projects matter</li>
+          <li>What the agent should never do</li>
+          <li>Which files or paths are the source of truth</li>
+          <li>How to route identity, accounts, email, Google, business vs personal, etc.</li>
+        </ul>
+        <p>It is not a random notes file. It is more like your operating constitution for the agent.</p>
+      </article>
+
+      <article class="card col-6">
+        <h2>What is AGENTS.md?</h2>
+        <p><strong>AGENTS.md</strong> is project-local. You put it in a repo or project folder.</p>
+        <ul>
+          <li>What this project is</li>
+          <li>How the agent should behave here</li>
+          <li>What “done” means</li>
+          <li>What to check before changing anything</li>
+          <li>Which commands, tests, or files matter</li>
+        </ul>
+        <p>If SOUL.md is the big-picture rulebook, AGENTS.md is the local field manual.</p>
+      </article>
+
+      <article class="card col-12">
+        <h2>What is an agent harness?</h2>
+        <p>An <strong>agent harness</strong> is the full setup wrapped around the model.</p>
+        <p>In plain language:</p>
+        <ul>
+          <li>Model / provider</li>
+          <li>Tools</li>
+          <li>Skills</li>
+          <li>Memory</li>
+          <li>SOUL.md</li>
+          <li>AGENTS.md</li>
+          <li>Profiles</li>
+          <li>Rules and approval boundaries</li>
+          <li>The platform it runs through, like Terminal, Slack, Telegram, or WhatsApp</li>
+        </ul>
+        <div class="ok">The harness is what turns “an LLM” into “an agent that actually knows how to operate for you.”</div>
+      </article>
+
+      <article class="card col-12">
+        <h2>If you want Hermes on WhatsApp</h2>
+        <p>The honest version: <strong>WhatsApp is not the best first step.</strong></p>
+        <p>The best first step is:</p>
+        <ul>
+          <li>Get Hermes working locally on your MacBook first.</li>
+          <li>Make sure your provider login is solid.</li>
+          <li>Use Hermes in Terminal for a bit.</li>
+          <li>Only after that, decide whether you want a messaging gateway setup.</li>
+        </ul>
+        <p>If you later want a real WhatsApp setup, Hermes supports messaging gateways, but WhatsApp usually means additional platform setup, webhook routing, and account/channel configuration. That is more moving parts than a simple laptop install.</p>
+        <div class="note">If your real goal is “I want to talk to Hermes from my phone,” a lighter sandbox route like Telegram or Slack is usually easier to stand up first than full WhatsApp wiring.</div>
+      </article>
+
+      <article class="card col-12">
+        <h2>Best first commands to remember</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="num">A</div>
+            <div><pre>hermes</pre><p>Open Hermes chat.</p></div>
+          </div>
+          <div class="step">
+            <div class="num">B</div>
+            <div><pre>hermes setup</pre><p>Run setup again if needed.</p></div>
+          </div>
+          <div class="step">
+            <div class="num">C</div>
+            <div><pre>hermes model</pre><p>Switch or inspect the active model/provider.</p></div>
+          </div>
+          <div class="step">
+            <div class="num">D</div>
+            <div><pre>hermes doctor</pre><p>Run diagnostics when something feels off.</p></div>
+          </div>
+          <div class="step">
+            <div class="num">E</div>
+            <div><pre>hermes skills list</pre><p>See available skills.</p></div>
+          </div>
+          <div class="step">
+            <div class="num">F</div>
+            <div><pre>hermes gateway setup</pre><p>Only use this after the local setup is already stable and you truly want messaging integration.</p></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card col-12">
+        <h2>Recommended beginner path for you</h2>
+        <ol style="color: var(--muted); padding-left: 20px; margin: 0;">
+          <li>Install Hermes</li>
+          <li>Run <code>hermes setup</code></li>
+          <li>Connect the OpenAI/Codex route</li>
+          <li>Run <code>hermes doctor</code></li>
+          <li>Test 3-5 simple prompts locally</li>
+          <li>Browse skills</li>
+          <li>Only then think about gateways like WhatsApp</li>
+        </ol>
+        <div class="ok">That path will save you a lot of frustration.</div>
+      </article>
+    </section>
+
+    <p class="footer">Built for Ke as a clean Hermes onboarding note. Hosted on GitHub Pages so it is easy to open and share.</p>
+  </main>
+</body>
+</html>
